@@ -1,0 +1,35 @@
+Create a rich hand-drawn sketchnote illustration on a clean white background. The style must look like a professional illustrator drew this live with bold markers — hand-lettered text with natural pen imperfections, small hand-drawn pictogram icons for every concept (gear for SQL, brain for AI, lock for permissions, database cylinder for lakehouse layers, lightning bolt for streaming), dashed or rough-edged borders, light watercolor-wash fills. NOT a wireframe. NOT flat digital. NOT Excalidraw. Warm, illustrated, hand-crafted Databricks sketchnote style.
+
+STYLE REQUIREMENTS:
+- All fills and borders MUST use ONLY soft pastel colors: light pink (#fef2f0, #ffc9c9), light blue (#a5d8ff, #e8f4fc, #f0f6ff), light green (#b2f2bb, #d0e8d0), light purple (#d0bfff), light yellow (#fff3bf, #fef9c3), light teal (#c3fae8), light orange (#ffd8a8, #f0c8a0), white (#ffffff), light gray (#d8d8d8, #e0e0e0). NO bright, saturated, neon, or dark fills.
+- Text: dark (#1e1e1e), red accent (#e03e2d) for emphasis only, muted gray (#757575). No other text colors.
+- Thin dark arrows only. No photos. No gradients. NO HEX CODES OR METADATA VISIBLE IN THE IMAGE.
+
+NUMBERS RULE: ABSOLUTELY NO digits (0–9) anywhere in the image. NO step numbers, NO numbered lists, NO ordinals, NO hex color codes rendered as visible text.
+
+LAYOUT RULE: Each slide specifies its layout — implement it exactly. All arrows point in ONE direction only (right OR down). STRICTLY FORBIDDEN: NO hub-and-spoke, NO radial, NO circular, NO convergent funnels, NO diagonal arrows, NO items arranged around a center node.
+- slide_2_pain: THREE VERTICAL SWIM LANES side by side, reading strictly top-to-bottom. ABSOLUTELY NO hub-and-spoke. NO central node with radiating spokes.
+
+TEXT CLARITY — HIGHEST PRIORITY: Every word must be real, correctly spelled English. Before rendering any word, verify it letter-by-letter. If unsure, use a simpler word. Text must be crisp at 30pt or larger. Never stack or overlap text elements. Remove bullets before shrinking or overlapping.
+
+MANDATORY SPELLING — DO NOT DEVIATE BY A SINGLE LETTER:
+
+CORRECT → NEVER write these wrong spellings:
+- "Catalog" → NEVER "Catelog", "Catalogr", "Cataloq"
+- "Pipelines" → NEVER "Pinpelines", "Pinelines", "Piplines"
+- "Notebooks" → NEVER "Noteboks", "Noteboooks"
+- "Inconsistent" → NEVER "Innosistent", "Incosistent", "Inconsistant"
+- "Hardened" → NEVER "Hardned", "Hardended"
+- "Consolidate" → NEVER "Consoldate", "Consilidate"
+- "Spreadsheet" → NEVER "Spreadseeat", "Spreedsheet"
+- "across" → NEVER "acros", "accross"
+- "to" → NEVER "bo", "toa"
+- "data" → NEVER "tata", "datta"
+
+PROTECTED DATABRICKS NAMES — spell letter-by-letter exactly:
+- "Unity Catalog" (U-n-i-t-y C-a-t-a-l-o-g)
+- "Delta Lake" | "Bronze" | "Silver" (S-i-l-v-e-r) | "Gold"
+- "Databricks" | "Mosaic AI" | "SQL Warehouses"
+- "Streaming" | "Serverless" | "Pipelines" (P-i-p-e-l-i-n-e-s)
+
+GRAMMAR RULE: Every label must be grammatically complete. Use dashes, colons, or commas to join ideas. "Blocked — No Rules" NOT "Blocked no rules." Check every phrase reads as valid English before rendering.

@@ -1,0 +1,22 @@
+# Spelling Guard — one exact word or phrase per line
+# These are injected into every slide's generation prompt so Gemini spells them correctly.
+# Edit this file whenever you have a new Databricks scenario with specific terms.
+# Lines starting with # are ignored.
+#
+# ── Databricks product names ──────────────────────────────────
+Unity Catalog
+Delta Lake
+Databricks
+SQL Warehouse
+Mosaic AI
+#
+# ── Common garbled words (auto-detected from run history) ─────
+# (Add scenario-specific terms below this line)
+What Good Looks Like
+Our Read
+Why It Matters
+Define Once
+Control Access
+Track Lineage
+Share Safely
+CDO Value

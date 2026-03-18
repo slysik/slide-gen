@@ -1,0 +1,25 @@
+# Environment / secrets
+.env
+*.env
+
+# Generated slide images (large, regenerated each run)
+data/slides/
+
+# State files (run-specific)
+data/state.json
+data/results.jsonl
+data/failures_memory.json
+
+# Backups
+data/*.bak
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# PDF (large binary)
+*.pdf

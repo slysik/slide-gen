@@ -1,0 +1,30 @@
+Create a rich hand-drawn sketchnote illustration on a clean white background. The style must look like a professional illustrator drew this live with bold markers — hand-lettered text with natural pen imperfections, small hand-drawn pictogram icons for every concept (gear icon for SQL, brain icon for AI, lock icon for permissions, database cylinder icons for lakehouse layers, server rack icons for compute, spark/lightning bolt for streaming), dashed or rough-edged borders on container boxes, light watercolor-wash fills inside areas. NOT a wireframe. NOT a flat digital diagram. NOT an Excalidraw vector mockup. The reference style is the official Databricks sketchnote illustrations — warm, illustrated, hand-crafted feel with real drawn icons.
+
+STYLE REQUIREMENTS:
+- All content boxes, borders, icons, and illustrations MUST use ONLY soft pastel fills and borders. Approved pastel colors: light pink (#fef2f0, #ffc9c9), light blue (#a5d8ff, #e8f4fc, #f0f6ff), light green (#b2f2bb, #d0e8d0), light purple (#d0bfff), light yellow (#fff3bf, #fef9c3), light teal (#c3fae8), light orange (#ffd8a8, #f0c8a0), white (#ffffff), light gray (#d8d8d8, #e0e0e0).
+- ABSOLUTELY NO bright, saturated, neon, or dark fill or border colors. The ONLY non-pastel colors allowed are for text, arrows, and subtle borders.
+- Text colors STRICTLY: dark (#1e1e1e), red accent (#e03e2d) for emphasis ONLY, muted gray (#757575). No other text colors.
+- Arrows: thin, dark (#1e1e1e). Simple line-art icons. No photos. No gradients.
+
+TEXT CLARITY RULE — HIGHEST PRIORITY: EVERY word MUST be a real, correctly spelled English word. Before rendering ANY text, verify letter-by-letter that it spells a valid word. NO scrambled letters, NO garbled fragments, NO partial words. If you are unsure of a spelling, use a simpler synonym. "Layer" not "Layfct". "Assistant" not "Asistant". Every character must be crisp and readable at 30pt or larger. Leave generous spacing between all text elements. If content does not fit, REMOVE bullets rather than shrinking or overlapping text. NEVER stack text on top of other text. NEVER let any label, title, or bullet touch or overlay another.
+
+LAYOUT RULE — FOLLOW THE SLIDE DESCRIPTION EXACTLY: Each slide specifies its own layout. Implement it precisely. Permitted layouts include:
+- Single column stacked TOP-TO-BOTTOM with down-arrows between boxes
+- Single row LEFT-TO-RIGHT with right-arrows between boxes
+- TWO ZONES side by side (e.g. narrow left title block + wide right content area)
+- SWIM LANES: two or three equal columns side by side, each reading top-to-bottom, with a full-width box below
+- FOUR EQUAL COLUMNS side by side with a full-width banner above and callout below
+- HORIZONTAL BANDS stacked top-to-bottom, each full width, with content inside each band
+STRICTLY FORBIDDEN regardless of layout: NO hub-and-spoke, NO radial, NO circular, NO convergent funnels, NO divergent fan-outs, NO diagonal arrows, NO items arranged around a central node. All arrows point in ONE consistent direction only (right or down).
+
+GRAMMAR RULE: Every text label MUST be grammatically correct. Use dashes, colons, or commas to join ideas. Write "Blocked — No Rules" NOT "Blocked no rules."
+
+SPELLING RULE — ZERO TOLERANCE: Render EVERY word EXACTLY as written in the slide description. Do NOT substitute, shorten, or paraphrase any word. If a word appears in the slide content, spell it letter-by-letter exactly as given. Spell-check every word before rendering. When in doubt, omit the word rather than guess.
+
+PROTECTED DATABRICKS PRODUCT NAMES — spell letter-by-letter exactly as shown, never substitute:
+- "Unity Catalog" (U-n-i-t-y C-a-t-a-l-o-g, NEVER "Catelog" or "Catalogr")
+- "SQL Warehouses" | "BI + AI Apps" | "Mosaic AI" | "Data Engineering and ML"
+- "Databricks" | "Bronze" | "Silver" (S-i-l-v-e-r, NEVER "Friver") | "Gold" | "Delta Lake"
+- "Streaming" | "Batch" | "Serverless"
+
+NUMBERS RULE: ABSOLUTELY NO digits (0–9) anywhere. NO "Step 1", NO numbered lists, NO ordinals. Use text labels and spatial position only.
