@@ -1,0 +1,69 @@
+I’m moving on to the final step in our Databricks Senior Solutions Architect (SA)  interview process. I have already proven you can direct AI to build real solutions. Now, we want to see how well you connect what you build to a business problem in our Build, Demo, Pitch! Interview.
+Interview Format: 
+Dev Kit: (3 days before your interview): You will receive more details and dev kit via email to begin planning for your interview. 
+The Build (4 hours; day of interview): You will receive a scenario prompt at least four hours before your scheduled interview slot. You will have four hours to build a lightweight prototype and prepare a presentation. 
+The Demo (1 Hour): You will lead a 60 minute mock customer call with a panel playing the Business Leader, CDO, and VP of Engineering personas. You’ll walk through your discovery, demo your solution, and handle stakeholder questions.
+Databricks SA Presentation to Panel Interview
+Final stage Thursday: Panel interview (mock customer presentation)
+New interview format: Single day event with real-time build and presentation
+8:00 AM Eastern: Receive prompt with scenario for vertical
+4 hour window to build working prototype and slide deck
+Present at scheduled time with completed work
+Simulates real SA day-in-the-life experience
+New Interview Process Details
+Format change driven by AI Builder mindset pillar for SAs
+SA’s  now prototype solutions in hours during customer meetings
+Founders expect candidates excited by rapid AI-native development
+25% weight on build quality, 75% on presentation skills
+Build requirements:
+Use any free tools (no paid tooling provided)
+Create functional demo in ~1.5 hours
+Build efficiently like for real customer
+Support the story, not be the star
+Presentation structure:
+Part of the scenario prompt : 
+Your job here is to tell that story, supported by a lightweight, vibe‑coded demo to anchor it. The demo is not the center of the evaluation. The story is. The prompt below is your story. The story will account for 75% of your score, and the build will account for 25%.
+
+Real‑World Simulation: “This is a 60‑minute Build & Demo session designed to mirror a customer meeting. Think of yourself as an SA walking into a customer meeting with technical and non‑technical leaders. Your job there is to show that you understand their business, can help solve their problem (by showing vs telling them), and earn the next step.”
+
+The Prompt & “Time‑Boxed Build”: You’ll receive a business scenario 4 hours before the interview. You’ll pick a vertical (Retail, Finance, etc.), create a story around their business problem, and build a functional prototype using AI‑assisted tools (LLMs, code assistants) that directly address that problem. In your session, the panel will run the session as a proof‑of‑concept simulation – like you’d run a customer demo.
+
+The Persona Panel: The interviewers won’t just be “interviewers”; they are playing specific business roles (Business Leader, Head of Data, etc.). You are expected to read the room, manage the clock, and handle interruptions just like a real “big bet” demo.
+
+Presentation Details 
+~5 slides maximum (flexibility for 6-7 if needed)
+30 minutes presentation content + Q&A
+Important to Include assumptions, architecture diagram, demo walkthrough
+Focus on business value over technical features
+Panel Interview Insights
+Panel roles: CIO, VP Engineering, Head of HR, other personas
+Evaluation criteria:
+Customer interaction skills and objection handling
+Honesty when uncertain (“I’ll get back to you” vs making things up)
+Time management (60 minute total block)
+Common curveballs:
+Time management disruption
+Technical depth questions if performing well
+Non-technical stakeholder concerns
+Pete becomes lifeline contact day-of for any issues
+Technical Build Approach
+Steve - End-to-end Databricks solution recommended:
+Data ingestion through medallion architecture
+Pipeline development
+Dashboard creation
+Git integration for deployment
+Demo length: 10-15 minutes within presentation
+Quantitative/qualitative value focus:
+Performance improvements
+Cost savings percentages
+Scalability benefits
+Simplicity gains
+Strategic Advice for Success
+Leverage AI expertise as differentiator
+Make presentation interactive vs monologue
+Tie everything back to business outcomes
+Handle knowledge gaps honestly with follow-up commitments
+Use assumptions to guide panel questions
+Build relationships during Q&A portion
+Focus on story flow: beginning, middle, end
+

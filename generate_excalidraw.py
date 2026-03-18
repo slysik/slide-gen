@@ -76,7 +76,7 @@ def generate_excalidraw_file(slide: dict, png_path: Path) -> bool:
         result = subprocess.run(
             [CLAUDE_BIN, "-p", "--verbose", "--model", "sonnet",
              "--input-format", "stream-json", "--output-format", "stream-json"],
-            input=msg, capture_output=True, text=True, timeout=180,
+            input=msg, capture_output=True, text=True, timeout=360,
             cwd="/tmp", env=clean_env,
         )
         for line in result.stdout.strip().split("\n"):

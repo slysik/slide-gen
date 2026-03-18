@@ -15,8 +15,12 @@ Mosaic AI
 What Good Looks Like
 Our Read
 Why It Matters
+sprawl
+siloed
+Common
 Define Once
 Control Access
 Track Lineage
 Share Safely
 CDO Value
+Notebooks

@@ -38,8 +38,8 @@ load_dotenv()
 
 GEMINI_KEY = os.getenv("NANO_BANANA_API_KEY") or os.getenv("GEMINI_API_KEY")
 
-GEN_MODEL = "gemini-2.5-flash-image"       # Image generation
-EVAL_MODEL = "claude-sonnet-4-6"           # Vision eval via claude CLI (Max sub)
+GEN_MODEL = "gemini-3.1-flash-image-preview"  # Image generation (Nano Banana 2 — better text spelling)
+EVAL_MODEL = "gemini-2.5-flash"            # Vision eval via Gemini API
 MUTATE_MODEL = "claude-sonnet-4-6"         # Prompt mutation via claude CLI (Max sub)
 CLAUDE_CLI_MODEL = os.getenv("CLAUDE_CLI_MODEL", "sonnet")  # sonnet or opus
 
@@ -59,7 +59,7 @@ SPELLING_GUARD_FILE = BASE_DIR / "spelling_guard.txt"  # User-editable: one word
 BATCH_SIZE = 7  # 5 primary + 2 backup/deep-dive
 CYCLE_SECONDS = 120
 MAX_GEN_WORKERS = 3
-MAX_EVAL_WORKERS = 1  # Sequential — claude CLI conflicts when concurrent
+MAX_EVAL_WORKERS = 3  # Gemini vision can handle concurrent evals
 MAX_SCORE = BATCH_SIZE * 4  # 24
 
 # ─── Slide Definitions (from slide-outline.md) ──────────────────────────────
@@ -71,8 +71,8 @@ SLIDES = [
         "description": (
             "Assumptions slide in rich hand-drawn sketchnote illustration style — "
             "bold marker fonts with natural imperfections, hand-drawn pictogram icons for every concept, "
-            "dashed rough-edged borders on boxes, light pastel watercolor fills. NOT a wireframe. "
-            "TITLE BAR at the very top of the slide, full width: bold large marker text 'Assumptions' left-aligned. "
+            "dashed rough-edged borders on boxes, soft pastel watercolor fills. NOT a wireframe. "
+            "Bold large marker text 'Assumptions' left-aligned at the very top — plain text, NO box around the title. "
             "LAYOUT below the title: two columns side by side at the top, one full-width box below. "
             "LEFT COLUMN (light blue fill, dashed border): "
             "Header 'Our Read' in bold marker font with a hand-drawn magnifying glass icon. "
@@ -88,7 +88,7 @@ SLIDES = [
             "broken-chain icon — 'Manual work lowers trust', "
             "tools icon — 'More tools add cost and risk', "
             "lock+brain icon — 'AI needs trusted data'. "
-            "BOTTOM FULL-WIDTH BOX (Databricks brand light pink fill, dashed border, hand-drawn star/lightbulb icon): "
+            "BOTTOM FULL-WIDTH BOX (light pink fill #fef2f0, dashed border, hand-drawn star/lightbulb icon): "
             "Header 'What Good Looks Like' in bold marker with a Databricks red underline. "
             "Body text: 'A simpler platform for data, analytics, and AI with faster insight, stronger governance, and less tool sprawl'. "
             "Layout: two equal columns top, full-width callout box bottom."
@@ -100,10 +100,12 @@ SLIDES = [
         "description": (
             "Current State Pain slide in rich hand-drawn sketchnote illustration style — "
             "bold marker fonts with natural imperfections, hand-drawn pictogram icons for every concept, "
-            "dashed rough-edged borders, light pastel watercolor fills. NOT a wireframe. "
-            "Subtitle text directly below the title in smaller marker font: 'Common friction across the current state'. "
+            "dashed rough-edged borders, soft pastel watercolor fills. NOT a wireframe. "
+            "Bold large marker text 'Where Things Break Today' left-aligned at top — plain text, NO box around the title. "
+            "Subtitle text directly below in smaller marker font: 'Common friction across the current state'. "
             "LAYOUT: three equal columns side by side (swim lanes), then one full-width box below. "
             "NO hub-and-spoke. NO circular layout. Strict left-to-right columns then bottom box. "
+            "NO numbers, NO numbered lists, NO bullet numbering — use plain bullet dots or icons only. "
             "LANE 1 (light yellow fill, dashed border): "
             "Header 'Business Teams' in bold marker with a hand-drawn people/group icon. "
             "THREE bullet points with hand-drawn icons: "
@@ -122,7 +124,7 @@ SLIDES = [
             "broken-pipe icon — 'Pipelines are brittle and hard to maintain', "
             "stack/tools icon — 'Too many tools and handoffs across the stack', "
             "clock icon — 'New requests take too long to deliver'. "
-            "BOTTOM FULL-WIDTH BOX (Databricks brand light pink fill, dashed border, hand-drawn chain-break icon): "
+            "BOTTOM FULL-WIDTH BOX (light pink fill #fef2f0, dashed border, hand-drawn chain-break icon): "
             "Header 'The Pattern' in bold marker with a Databricks red underline. "
             "Body text: 'Data silos create delays, rework, and low trust across business, data, and engineering'. "
             "Layout: three equal swim-lane columns top, full-width callout box bottom."
@@ -133,36 +135,37 @@ SLIDES = [
         "title": "Demo Architecture Components",
         "description": (
             "Platform architecture slide in rich hand-drawn sketchnote style. "
-            "TITLE BAR at the very top of the slide, full width: bold large marker text 'Demo Architecture Components' left-aligned. "
+            "Bold large marker text 'Demo Architecture Components' left-aligned at top — plain text, NO box around the title. "
             "PRODUCT NAME EXCEPTIONS — spell exactly: "
             "'SQL Warehouses', 'BI + AI Apps', 'Mosaic AI', 'Data Engineering and ML', "
             "'Unity Catalog', 'Bronze', 'Silver', 'Gold', 'Delta', 'Databricks', 'Unified Data + AI Platform'. "
+            "ALL boxes and containers use Databricks light red fill (#fdecea) with dashed borders. "
             "OVERALL LAYOUT: two clear zones side by side. "
-            "LEFT ZONE (narrow, ~25% width, Databricks brand light pink fill, dashed border) — hand-lettered title block, vertically centered: "
+            "LEFT ZONE (narrow, ~25% width, Databricks light red fill #fdecea, dashed border) — hand-lettered title block, vertically centered: "
             "Line 1: red hand-drawn Databricks stacked-books logo icon. "
             "Line 2: 'Databricks' in bold marker font. "
             "Line 3: red down-arrow. "
             "Line 4: 'Unified Data + AI Platform' in large marker lettering. "
             "Line 5: smaller italic text — 'One foundation for data, governance, analytics, and AI'. "
             "All text horizontal, easy to read, NOT rotated. "
-            "RIGHT ZONE (~75% width) — a single large dashed-border container with light orange background (#fff0e6). "
+            "RIGHT ZONE (~75% width) — a single large dashed-border container with Databricks light red fill (#fdecea). "
             "Inside: FOUR horizontal bands stacked top to bottom, same width, equal spacing. "
             "Each band has its label on the LEFT EDGE, content filling the rest. "
-            "ROW 1 (light purple fill) — label 'Analytics & AI' on left with a hand-drawn chart icon. "
+            "ROW 1 (Databricks light red fill #fdecea) — label 'Analytics & AI' on left with a hand-drawn chart icon. "
             "FOUR hand-drawn boxes side by side inside the row: "
             "'SQL Warehouses' with a database+gear icon, "
             "'BI + AI Apps' with a dashboard icon, "
             "'Mosaic AI' with a brain icon, "
             "'Data Engineering and ML' with a pipeline/flow icon. "
-            "ROW 2 (light green fill) — label 'Unity Catalog' on left with a hand-drawn lock icon. "
+            "ROW 2 (Databricks light red fill #fdecea) — label 'Unity Catalog' on left with a hand-drawn lock icon. "
             "Inside: wide box with TOP text 'Governed access to data and AI' in hand-lettered font. "
             "BOTTOM: FIVE hand-drawn icon+label pairs evenly spaced: "
             "shield icon 'Govern', magnifier icon 'Discover', lock icon 'Secure', share-arrow icon 'Share', clipboard icon 'Audit'. "
-            "ROW 3 (light blue fill) — label 'Data Lakehouse' on left with a Delta triangle icon. "
+            "ROW 3 (Databricks light red fill #fdecea) — label 'Data Lakehouse' on left with a Delta triangle icon. "
             "Inside: FIVE labeled items left to right with hand-drawn icons and arrows between them: "
             "lightning+clock icon labeled 'Streaming and batch' → cylinder icon labeled 'Bronze' → cylinder icon labeled 'Silver' → cylinder icon labeled 'Gold' → Delta triangle icon labeled 'Trusted Delta tables'. "
             "CRITICAL: 'Silver' is S-i-l-v-e-r NOT Friver. 'Bronze' is B-r-o-n-z-e. 'Gold' is G-o-l-d. "
-            "ROW 4 (light yellow fill) — label 'Compute' on left with a hand-drawn Spark/server icon. "
+            "ROW 4 (Databricks light red fill #fdecea) — label 'Compute' on left with a hand-drawn Spark/server icon. "
             "Inside text: 'Smart compute, on demand'. "
             "Do NOT add the word 'Layer' to any row label. "
             "Layout: left title block + right dashed container with four rows top to bottom."
@@ -174,7 +177,8 @@ SLIDES = [
         "description": (
             "Demo Framing slide in rich hand-drawn sketchnote illustration style — "
             "bold marker fonts with natural imperfections, hand-drawn pictogram icons for every persona and concept, "
-            "dashed rough-edged borders, light pastel watercolor fills. NOT a wireframe. "
+            "dashed rough-edged borders, soft pastel watercolor fills. NOT a wireframe. "
+            "Bold large marker text 'Demo Workflow' left-aligned at top — plain text, NO box around the title. "
             "LAYOUT: three horizontal bands stacked top to bottom, each full width, each with a distinct pastel fill. "
             "BAND A (light green fill, dashed border): "
             "Left edge label: hand-drawn gear icon + bold text 'VP Eng'. "
@@ -195,13 +199,13 @@ SLIDES = [
         ),
     },
     {
-        "id": "slide_5_roadmap",
+        "id": "slide_5_theask",
         "title": "Proving Value, Then Scaling",
         "description": (
             "Roadmap + Ask slide in rich hand-drawn sketchnote illustration style — "
             "bold marker fonts with natural imperfections, hand-drawn pictogram icons for every concept, "
-            "dashed rough-edged borders, light pastel watercolor fills. NOT a wireframe. "
-            "TITLE BAR at the very top of the slide, full width: bold large marker text 'Proving Value, Then Scaling' left-aligned. "
+            "dashed rough-edged borders, soft pastel watercolor fills. NOT a wireframe. "
+            "Bold large marker text 'Proving Value, Then Scaling' left-aligned at top — plain text, NO box around the title. "
             "LAYOUT below the title: three columns left to right with right-pointing hand-drawn arrows between them, "
             "plus one full-width box below. "
             "LEFT COLUMN (light green fill, dashed border, hand-drawn rocket icon at top): "
@@ -216,7 +220,7 @@ SLIDES = [
             "THREE bullet points with hand-drawn icons: "
             "plus icon — 'Add more data sources', "
             "shield icon — 'Governed access model', "
-            "git-branch icon — 'Standardized CI/CD'. "
+            "git-branch icon — 'Shared CI/CD'. "
             "Right-pointing hand-drawn arrow to right column. "
             "RIGHT COLUMN (light blue fill, dashed border, hand-drawn globe/scale icon at top): "
             "Header: 'Scale' in large bold marker. "
@@ -224,7 +228,7 @@ SLIDES = [
             "people icon — 'More teams, more AI', "
             "self-service icon — 'Self-service on trusted data', "
             "sunset/trash icon — 'Retire old tools'. "
-            "BOTTOM FULL-WIDTH BOX (Databricks brand light pink fill, dashed border, hand-drawn handshake icon): "
+            "BOTTOM FULL-WIDTH BOX (light pink fill #fef2f0, dashed border, hand-drawn handshake icon): "
             "Bold text: 'The Ask' with a Databricks red underline. "
             "Sub-text: 'Working session to validate priorities, architecture, and rollout plan'. "
             "Layout: three columns left to right, ask box below spanning full width."
@@ -236,11 +240,11 @@ SLIDES = [
         "description": (
             "VP Engineering technical deep-dive backup slide in rich hand-drawn sketchnote illustration style — "
             "bold marker fonts with natural imperfections, hand-drawn pictogram icons for every concept, "
-            "dashed rough-edged borders, light pastel watercolor fills. NOT a wireframe. "
-            "TITLE BAR at the very top of the slide, full width: bold large marker text 'Engineering View: Delivery Architecture' left-aligned. "
+            "dashed rough-edged borders, Databricks light red fill (#fdecea) for ALL boxes. NOT a wireframe. "
+            "Bold large marker text 'Engineering View: Delivery Architecture' left-aligned at top — plain text, NO box around the title. "
             "PRODUCT NAME EXCEPTIONS — spell exactly: 'Unity Catalog', 'Bronze', 'Silver', 'Gold', 'Delta Lake'. "
             "LAYOUT: four horizontal bands stacked top to bottom, each full width. "
-            "ROW 1 (light blue fill, dashed border) — header label 'Pipeline Pattern' on left with a pipeline/flow icon. "
+            "ROW 1 (Databricks light red fill #fdecea, dashed border) — header label 'Pipeline Pattern' on left with a pipeline/flow icon. "
             "Left-to-right flow with hand-drawn arrows: "
             "lightning+clock icon box 'Batch and streaming intake' → "
             "cylinder icon box 'Bronze' → "
@@ -248,16 +252,16 @@ SLIDES = [
             "cylinder icon box 'Gold' → "
             "final box labeled 'Consumption' containing THREE stacked bullet lines: "
             "'Governed views', 'Dashboards', 'AI applications'. "
-            "ROW 2 (light purple fill, dashed border) — header label 'Unity Catalog' on left with a lock icon. "
+            "ROW 2 (Databricks light red fill #fdecea, dashed border) — header label 'Unity Catalog' on left with a lock icon. "
             "Inside: FOUR hand-drawn icon+label pairs evenly spaced: "
             "shield icon 'Govern', lock icon 'Secure', lineage-graph icon 'Data trail', share-arrow icon 'Share'. "
             "Below the icons, small italic text: 'Central governance across data and AI assets'. "
-            "ROW 3 (light green fill, dashed border) — header label 'Execution Model' on left with a gear icon. "
+            "ROW 3 (Databricks light red fill #fdecea, dashed border) — header label 'Execution Model' on left with a gear icon. "
             "THREE detail boxes side by side: "
             "'Compute' box with server+cloud icons — bullet list: 'SQL', 'Jobs', 'Notebooks', 'Serverless'. "
             "'CI/CD' box with git-branch+wrench icons — bullet list: 'Repos', 'Bundles', 'Git', 'Deployment'. "
             "'AI Applications' box with brain+search icons — bullet list: 'Models', 'Search', 'Agents'. "
-            "ROW 4 (light orange fill, dashed border) — header label 'Delta Lake' on left with a Delta triangle icon. "
+            "ROW 4 (Databricks light red fill #fdecea, dashed border) — header label 'Delta Lake' on left with a Delta triangle icon. "
             "Inside text: 'Open format with reliable transactions'. "
             "Layout: four rows stacked top to bottom, left-to-right pipeline flow within Row 1."
         ),
@@ -268,25 +272,26 @@ SLIDES = [
         "description": (
             "Unity Catalog deep-dive backup slide in rich hand-drawn sketchnote illustration style — "
             "bold marker fonts with natural imperfections, hand-drawn pictogram icons for every concept, "
-            "dashed rough-edged borders, light pastel watercolor fills. NOT a wireframe. "
+            "dashed rough-edged borders, Databricks light red fill (#fdecea) for ALL boxes. NOT a wireframe. "
+            "Bold large marker text 'Under the Hood' left-aligned at top — plain text, NO box around the title. "
             "PRODUCT NAME EXCEPTIONS — spell exactly: 'Unity Catalog', 'CDO'. "
             "SUBTITLE below the title in smaller bold marker: 'Unity Catalog Deep Dive'. "
-            "TOP BANNER (light purple fill, dashed border, full width): "
+            "TOP BANNER (Databricks light red fill #fdecea, dashed border, full width): "
             "hand-drawn control-panel/shield icon + bold text: 'One control plane for data and AI'. "
             "LAYOUT below the banner: four equal columns side by side, then one full-width callout box at the bottom. "
-            "COLUMN 1 (light blue fill, dashed border): "
+            "COLUMN 1 (Databricks light red fill #fdecea, dashed border): "
             "Header 'Define Once' in bold marker with a hand-drawn pencil/definition icon. "
             "THREE bullet points: 'Shared definitions', 'Clear ownership', 'Common governance rules'. "
-            "COLUMN 2 (light green fill, dashed border): "
+            "COLUMN 2 (Databricks light red fill #fdecea, dashed border): "
             "Header 'Control Access' in bold marker with a hand-drawn lock/key icon. "
             "THREE bullet points: 'Fine-grained permissions', 'Policy-based security', 'Governed views by team'. "
-            "COLUMN 3 (light yellow fill, dashed border): "
+            "COLUMN 3 (Databricks light red fill #fdecea, dashed border): "
             "Header 'Data Trail' in bold marker with a hand-drawn lineage-graph icon (nodes + arrows). "
             "THREE bullet points: 'Source to Gold', 'Gold to dashboard', 'Gold to AI'. "
-            "COLUMN 4 (light orange fill, dashed border): "
+            "COLUMN 4 (Databricks light red fill #fdecea, dashed border): "
             "Header 'Share Safely' in bold marker with a hand-drawn share/upload-arrow icon. "
             "THREE bullet points: 'Cross-team sharing', 'No duplicate copies', 'Trusted reuse at scale'. "
-            "BOTTOM FULL-WIDTH BOX (Databricks brand light pink fill, dashed border, hand-drawn trophy/star icon): "
+            "BOTTOM FULL-WIDTH BOX (Databricks light red fill #fdecea, dashed border, hand-drawn trophy/star icon): "
             "Bold header 'CDO Value' with a Databricks red underline. "
             "Body text: 'Consistent metrics, stronger trust, and governed data ready for analytics and AI'. "
             "Layout: full-width top banner, four equal columns, full-width bottom callout."
@@ -301,7 +306,7 @@ EVAL_PROMPT = """You are evaluating a Databricks interview presentation slide im
 Criteria:
 1. LEGIBLE_AND_GRAMMATICAL: ALL text in the slide is clearly readable — no garbled, overlapping, blurry, or cut-off text. All words are real English words spelled correctly. Sentences/phrases are grammatically correct. Font size appears large enough to present (≥30pt equivalent).
 
-2. PASTEL_COLORS: The slide uses ONLY soft pastel colors for fills (light purple, light blue, light green, light pink, light yellow, light teal, light orange, white, light gray, or Databricks brand light pink #fdecea). No bright, saturated, neon, or dark-colored fills. White background counts as passing. Text should be dark (#1e1e1e), Databricks red (#e03e2d), or muted gray (#757575) only.
+2. PASTEL_COLORS: The slide uses ONLY soft pastel colors for fills (light pink, light blue, light green, light purple, light yellow, light teal, light orange, white, light gray, or Databricks light red #fdecea). No bright, saturated, neon, or dark-colored fills. White background counts as passing. Text should be dark (#1e1e1e), Databricks red (#e03e2d), or muted gray (#757575) only.
 
 3. LINEAR_LAYOUT: The slide flows in ONE clear direction — either strictly left-to-right OR strictly top-to-bottom (or a grid that reads left-to-right then top-to-bottom). Not circular, radial, scattered, hub-and-spoke, or multi-directional. Columns reading left-to-right count as passing. Rows reading top-to-bottom count as passing.
 
@@ -543,7 +548,7 @@ def generate_one(gemini_client, prompt: str, slide: dict, output_path: Path) -> 
         f"Content must span edge-to-edge horizontally. Do NOT leave large empty margins on the sides.\n\n"
         f"{SPELLING_GUARD}\n"
         f"--- SLIDE TO CREATE ---\n"
-        f"Title: {slide['title']}\n"
+        f"{slide['title']}\n"
         f"Content & Layout: {slide['description']}"
     )
     try:
@@ -588,8 +593,8 @@ def generate_one(gemini_client, prompt: str, slide: dict, output_path: Path) -> 
 
 
 def evaluate_one(gemini_client, image_path: Path) -> dict | None:
-    """Evaluate a single slide against 4 criteria via Claude CLI vision."""
-    import subprocess
+    """Evaluate a single slide against 4 criteria via Gemini vision."""
+    from google.genai import types
 
     image_bytes = image_path.read_bytes()
     b64 = base64.b64encode(image_bytes).decode()
@@ -597,53 +602,25 @@ def evaluate_one(gemini_client, image_path: Path) -> dict | None:
     mime_map = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
     mime_type = mime_map.get(suffix, "image/png")
 
-    msg = json.dumps({
-        "type": "user",
-        "message": {
-            "role": "user",
-            "content": [
-                {"type": "image", "source": {"type": "base64", "media_type": mime_type, "data": b64}},
-                {"type": "text", "text": EVAL_PROMPT},
-            ],
-        },
-    })
-
     try:
-        # Strip ANTHROPIC_API_KEY so claude CLI uses Max subscription, not .env key
-        clean_env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
-        result = subprocess.run(
-            [
-                CLAUDE_BIN, "-p", "--verbose",
-                "--model", CLAUDE_CLI_MODEL,
-                "--input-format", "stream-json",
-                "--output-format", "stream-json",
+        response = gemini_client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=[
+                types.Part.from_bytes(data=image_bytes, mime_type=mime_type),
+                EVAL_PROMPT,
             ],
-            input=msg,
-            capture_output=True,
-            text=True,
-            timeout=180,
-            cwd="/tmp",  # Avoid loading project CLAUDE.md/tools
-            env=clean_env,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+            ),
         )
-        # Extract result from stream-json output
-        for line in result.stdout.strip().split("\n"):
-            if not line.strip():
-                continue
-            try:
-                obj = json.loads(line)
-                if obj.get("type") == "result" and obj.get("subtype") == "success":
-                    text = obj["result"].strip()
-                    # Clean markdown fences if present
-                    if "```" in text:
-                        text = text.split("```")[1]
-                        if text.startswith("json"):
-                            text = text[4:]
-                        text = text.strip()
-                    return json.loads(text)
-            except (json.JSONDecodeError, KeyError):
-                continue
-        print(f"    EVAL ERROR: no result found. stderr={result.stderr[:200]}")
-        return None
+        text = response.text.strip()
+        # Clean markdown fences if present
+        if "```" in text:
+            text = text.split("```")[1]
+            if text.startswith("json"):
+                text = text[4:]
+            text = text.strip()
+        return json.loads(text)
     except Exception as e:
         print(f"    EVAL ERROR: {e}")
         return None

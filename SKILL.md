@@ -21,8 +21,8 @@ Applies the Karpathy autoresearch pattern to interview slide generation. Every 2
 | 2 | slide_2_pain | Where Things Break Today | Current state pain (4 silos → chaos) |
 | 3 | slide_3_architecture | Databricks — Data + AI Platform | Layered solution architecture |
 | 4 | slide_4_demo_walkthrough | Three Scenes, Three Seats | Customer stakeholders (Business Leader, CDO, and VP of Engineering) |
-| 5 | slide_5_roadmap | Proving Business Value  | Business Outcomes | Roadmap + design workshop ask |
-| 6 | slide_6_solution_architecture | Under the Hood | Technical deep-dive |
+| 5 | slide_5_theask | Proving Business Value  | Business Outcomes | Roadmap + design workshop ask |
+| 6 | slide_6_solution_arch | Engineering View: Delivery Architecture | Technical deep-dive |
 | 7 | slide_7_data_governence | Under the Hood | Unity Catalog deep-dive |
 
 ## Eval Criteria (4 per slide, 24 max per batch)
